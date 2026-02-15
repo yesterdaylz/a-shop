@@ -3,6 +3,7 @@ import 'package:a_shop/components/Home/AHot.dart';
 import 'package:a_shop/components/Home/AMoreList.dart';
 import 'package:a_shop/components/Home/ASlider.dart';
 import 'package:a_shop/components/Home/ASuggestion.dart';
+import 'package:a_shop/viewmodels/home.dart';
 import 'package:flutter/material.dart';
 
 class HomeView extends StatefulWidget {
@@ -13,11 +14,23 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeState extends State<HomeView> {
+  final List<BannerItem> _bannerList = [
+    BannerItem(id: "1",
+    imgUrl: "https://tse4-mm.cn.bing.net/th/id/OIP-C.JQ6iiaJJeTy4vVMAHnLKegAAAA?w=203&h=219&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+  ),
+   BannerItem(id: "1",
+    imgUrl: "https://tse2-mm.cn.bing.net/th/id/OIP-C.wwmOvFnoJlEEIIbbdydohgHaFj?w=203&h=152&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+  ),
+   BannerItem(id: "1",
+    imgUrl: "https://tse4-mm.cn.bing.net/th/id/OIP-C.AFOUvZ4WU0xdTcMzKm722QHaGh?w=203&h=179&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3")
+  
+
+  ];
   //获取滑动容器内容
   List<Widget> _getScrollChildren(){
     return [
       //轮播图
-      SliverToBoxAdapter(child: Aslider()),
+      SliverToBoxAdapter(child: Aslider(bannerList: _bannerList)),
       SliverToBoxAdapter(child: SizedBox(height: 10)),
       //分类
       SliverToBoxAdapter(child: Acategory()),
