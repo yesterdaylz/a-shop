@@ -1,3 +1,4 @@
+import 'package:a_shop/api/home.dart';
 import 'package:a_shop/components/Home/ACategory.dart';
 import 'package:a_shop/components/Home/AHot.dart';
 import 'package:a_shop/components/Home/AMoreList.dart';
@@ -14,15 +15,16 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeState extends State<HomeView> {
-  final List<BannerItem> _bannerList = [
-    BannerItem(id: "1",
-    imgUrl: "https://tse4-mm.cn.bing.net/th/id/OIP-C.JQ6iiaJJeTy4vVMAHnLKegAAAA?w=203&h=219&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
-  ),
-   BannerItem(id: "1",
-    imgUrl: "https://tse2-mm.cn.bing.net/th/id/OIP-C.wwmOvFnoJlEEIIbbdydohgHaFj?w=203&h=152&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
-  ),
-   BannerItem(id: "1",
-    imgUrl: "https://tse4-mm.cn.bing.net/th/id/OIP-C.AFOUvZ4WU0xdTcMzKm722QHaGh?w=203&h=179&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3")
+  List<BannerItem> _bannerList = [
+
+  //   BannerItem(id: "1",
+  //   imgUrl: "https://tse4-mm.cn.bing.net/th/id/OIP-C.JQ6iiaJJeTy4vVMAHnLKegAAAA?w=203&h=219&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+  // ),
+  //  BannerItem(id: "1",
+  //   imgUrl: "https://tse2-mm.cn.bing.net/th/id/OIP-C.wwmOvFnoJlEEIIbbdydohgHaFj?w=203&h=152&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+  // ),
+  //  BannerItem(id: "1",
+  //   imgUrl: "https://tse4-mm.cn.bing.net/th/id/OIP-C.AFOUvZ4WU0xdTcMzKm722QHaGh?w=203&h=179&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3")
   
 
   ];
@@ -53,6 +55,15 @@ class _HomeState extends State<HomeView> {
         Amorelist()
 
     ];
+  }
+  @override
+  void initState() {
+    super.initState();
+    _getBannerList();
+  }
+  _getBannerList()async{
+     _bannerList = await getBannnerListApi();
+     setState(() {});
   }
   @override
   Widget build(BuildContext context) {
