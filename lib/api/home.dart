@@ -3,10 +3,16 @@ import 'package:a_shop/constants/index.dart';
 import 'package:a_shop/utils/DioRequest.dart';
 import 'package:a_shop/viewmodels/home.dart';
 
+//获取轮播图列表
 Future<List<BannerItem>> getBannnerListApi()async{
   //返回请求
   return ((await dioRequest.get(HttpConstants.BANNER_LIST)) as List).map((item){
     return BannerItem.formJSON(item as Map<String,dynamic>);
-
+  }).toList();
+}
+//获取分类列表
+Future<List<CategoryItem>> getCategoryListApi()async{
+  return ((await dioRequest.get(HttpConstants.CATEGORY_LIST)) as List).map((item){
+    return CategoryItem.formJSON(item as Map<String,dynamic>);
   }).toList();
 }
