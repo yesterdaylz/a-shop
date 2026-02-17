@@ -80,11 +80,24 @@ class _HomeState extends State<HomeView> {
   );
   // 推荐列表
   List<GoodDetailItem> _recommendList = [];
- 
+  int _page = 1;
+  bool _isLoading = false;//是否正在加载数据
+  bool _hasMore = true;//是否还有下一页
   // 获取推荐列表
   void _getRecommendList() async {
-    _recommendList = await getRecommendListAPI({"limit": 10});
+    if (_isLoading || !_hasMore) {
+      return;
+    }
+    _isLoading = true;
+    int requestLimit = _page * 8;
+    _recommendList = await getRecommendListAPI({"limit": requestLimit});
+    _isLoading = false;
     setState(() {});
+      if (_recommendList.length < requestLimit) {
+        _hasMore = false;
+        return;
+      }
+    _page++;
   }
  
 // 获取热榜推荐列表
@@ -107,7 +120,16 @@ class _HomeState extends State<HomeView> {
     _getInVogueList();
     _getOneStopList();
     _getRecommendList();
+    _registerEvent();
 
+  }
+  void _registerEvent() {
+    _scrollController.addListener(() {
+      if (_scrollController.position.pixels >=
+          _scrollController.position.maxScrollExtent - 50) {
+        _getRecommendList();
+      }
+    });
   }
   //获取轮播图列表
   void _getBannerList()async{
@@ -124,10 +146,11 @@ class _HomeState extends State<HomeView> {
     _specialRecommendResult = await getSpecialRecommendListApi();
     setState(() {});
   }
-  
+  final ScrollController _scrollController = ScrollController();
   @override
   Widget build(BuildContext context) {
     return CustomScrollView(
+      controller: _scrollController,//设置滚动控制器
       slivers: _getScrollChildren(),
     );
   }
