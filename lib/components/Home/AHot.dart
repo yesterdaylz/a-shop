@@ -10,7 +10,7 @@ class Ahot extends StatefulWidget {
   const Ahot({super.key, required this.result, required this.type});
  
   @override
-  _AhotState createState() => _AhotState();
+  State<Ahot> createState() => _AhotState();
 }
  
 class _AhotState extends State<Ahot> {
