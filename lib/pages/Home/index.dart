@@ -38,7 +38,7 @@ class _HomeState extends State<HomeView> {
       //分类
       SliverToBoxAdapter(child: Acategory(categoryList: _categoryList,)),
       SliverToBoxAdapter(child: SizedBox(height: 10)),
-      SliverToBoxAdapter(child: Asuggestion()),
+      SliverToBoxAdapter(child: Asuggestion(specialRecommendResult: _specialRecommendResult,)),
        SliverToBoxAdapter(child: SizedBox(height: 10)),
       //推荐
       SliverToBoxAdapter(child:Padding(
@@ -57,11 +57,16 @@ class _HomeState extends State<HomeView> {
 
     ];
   }
+  SpecialRecommendResult _specialRecommendResult = SpecialRecommendResult(
+    id: "", 
+    title: "", 
+    subTypes: []);
   @override
   void initState() {
     super.initState();
     _getBannerList();
     _getCategoryList();
+    _getProductList();
   }
   //获取轮播图列表
   void _getBannerList()async{
@@ -73,6 +78,12 @@ class _HomeState extends State<HomeView> {
       _categoryList = await getCategoryListApi();
       setState(() {});
     }
+  //获取特惠推荐列表
+  void _getProductList()async{
+    _specialRecommendResult = await getSpecialRecommendListApi();
+    setState(() {});
+  }
+  
   @override
   Widget build(BuildContext context) {
     return CustomScrollView(
