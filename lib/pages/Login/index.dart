@@ -1,6 +1,7 @@
 import 'package:a_shop/api/user.dart';
 import 'package:a_shop/stores/TokenManager.dart';
 import 'package:a_shop/stores/UserController.dart';
+import 'package:a_shop/utils/LoadingDialog.dart';
 import 'package:a_shop/utils/ToastUtils.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -76,6 +77,7 @@ class _LoginPageState extends State<LoginPage> {
   }
   _login() async{
     try {
+      Loadingdialog.show(context,message: "努力登录中...");
       final res = await loginApi({
         "account": _phoneController.text,
         "password": _codeController.text
@@ -83,8 +85,10 @@ class _LoginPageState extends State<LoginPage> {
       _userController.updateUserInfo(res);
       tokenManager.setToken(res.token);//写入持久化数据
       Toastutils.showToast(context, "登录成功");
+      Loadingdialog.hide(context);
       Navigator.pop(context);
     } catch (e) {
+      Loadingdialog.hide(context);
       Toastutils.showToast(context, (e as DioException).message ?? "登录失败");
     }
   }
@@ -176,7 +180,7 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("惠多美登录", style: TextStyle(fontWeight: FontWeight.bold)),
+        title: Text("香宝乐登录", style: TextStyle(fontWeight: FontWeight.bold)),
         backgroundColor: Colors.white,
       ),
       body: Form(

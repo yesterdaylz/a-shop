@@ -1,8 +1,10 @@
 import 'package:a_shop/api/mine.dart';
 import 'package:a_shop/components/Home/AMoreList.dart';
 import 'package:a_shop/components/Mine/Aguess.dart';
+import 'package:a_shop/stores/TokenManager.dart';
 import 'package:a_shop/stores/UserController.dart';
 import 'package:a_shop/viewmodels/home.dart';
+import 'package:a_shop/viewmodels/user.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
@@ -17,6 +19,31 @@ class MineView extends StatefulWidget {
  
 class _MineViewState extends State<MineView> {
   final UserController _userController = Get.find();
+  Widget _getLogout(){
+    return _userController.user.value.id.isNotEmpty
+    ?Expanded(child:  GestureDetector(
+      onTap: () {
+        showDialog(context: context, builder: (context){
+          return AlertDialog(
+            title: Text("提示"),
+            content: Text("确认退出登录吗"),
+            actions: [
+              TextButton(onPressed: (){
+                Navigator.pop(context);
+              }, child: Text("取消")),
+              TextButton(onPressed: ()async{
+                await tokenManager.removeToken();
+                _userController.updateUserInfo(UserInfo.fromJSON({}));
+                Navigator.pop(context);
+              }, child: Text("确认"))
+            ],
+          );
+        });
+      },
+      child: Text("退出",textAlign: TextAlign.end,),
+    )):Text("");
+
+  }
   Widget _buildHeader() {
     return Container(
       decoration: BoxDecoration(
@@ -42,7 +69,6 @@ class _MineViewState extends State<MineView> {
           
           const SizedBox(width: 12),
           Expanded(
-
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: 
@@ -69,6 +95,7 @@ class _MineViewState extends State<MineView> {
               
             ),
           ),
+           Obx(()=>_getLogout())
         ],
       ),
     );
@@ -92,7 +119,7 @@ class _MineViewState extends State<MineView> {
             SizedBox(width: 10),
             Expanded(
               child: Text(
-                '升级美荟商城会员，尊享无限免邮',
+                '升级香宝乐商城会员，尊享无限免邮',
                 style: TextStyle(
                   fontSize: 14,
                   color: Color.fromRGBO(128, 44, 26, 1),
