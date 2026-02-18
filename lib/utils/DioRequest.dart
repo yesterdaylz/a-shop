@@ -25,7 +25,9 @@ class Diorequest {
         
       },
       onError: (error,handle){
-        handle.reject(error);
+        //handle.reject(error);
+        handle.reject(DioException(requestOptions: error.requestOptions,
+        message: error.response?.data["msg"]??"",));
       }
     ));
    
@@ -33,17 +35,23 @@ class Diorequest {
    Future<dynamic> get(String url,{Map<String,dynamic>? params}){
       return _handleResponse(_dio.get(url, queryParameters: params));
     }
+    Future<dynamic> post(String url,{Map<String,dynamic>? data}) {
+      return _handleResponse(_dio.post(url, data: data));
+    }
   //进一步处理返回结果
-  Future<dynamic> _handleResponse(Future<Response<dynamic>> task)async{
+  Future<dynamic>   _handleResponse(Future<Response<dynamic>> task)async{
     Response<dynamic> res = await task;
     final data = res.data as Map<String,dynamic>;
     try {
       if(data["code"] == GlobalConstants.SUCESS_CODE){
       return data["result"];
     }
-    throw Exception(data["msg"]??"加载结果异常");
+    //throw Exception(data["msg"]??"加载结果异常");
+    throw DioException(requestOptions: res.requestOptions,
+    message: data["msg"]??"加载数据失败",);
     } catch (e) {
-      throw Exception(e);
+      //throw Exception(e);
+      rethrow;//不改变原来抛出的异常类型
       
     }
     
