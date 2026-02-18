@@ -4,6 +4,7 @@ import 'package:a_shop/components/Home/AHot.dart';
 import 'package:a_shop/components/Home/AMoreList.dart';
 import 'package:a_shop/components/Home/ASlider.dart';
 import 'package:a_shop/components/Home/ASuggestion.dart';
+import 'package:a_shop/utils/ToastUtils.dart';
 import 'package:a_shop/viewmodels/home.dart';
 import 'package:flutter/material.dart';
 
@@ -84,7 +85,7 @@ class _HomeState extends State<HomeView> {
   bool _isLoading = false;//是否正在加载数据
   bool _hasMore = true;//是否还有下一页
   // 获取推荐列表
-  void _getRecommendList() async {
+  Future<void> _getRecommendList() async {
     if (_isLoading || !_hasMore) {
       return;
     }
@@ -101,26 +102,31 @@ class _HomeState extends State<HomeView> {
   }
  
 // 获取热榜推荐列表
-  void _getInVogueList() async {
+  Future<void> _getInVogueList() async {
     _inVogueResult = await getInVogueListAPI();
-    setState(() {});
   }
  
   // 获取一站式推荐列表
-  void _getOneStopList() async {
+  Future<void> _getOneStopList() async {
     _oneStopResult = await getOneStopListAPI();
-    setState(() {});
   }
   @override
   void initState() {
     super.initState();
-    _getBannerList();
-    _getCategoryList();
-    _getProductList();
-    _getInVogueList();
-    _getOneStopList();
-    _getRecommendList();
+    //  _getBannerList();
+    //  _getCategoryList();
+    //  _getProductList();
+    //  _getInVogueList();
+    //  _getOneStopList();
+    //  _getRecommendList();
     _registerEvent();
+    Future.microtask((){
+      _paddingTop = 100;
+      setState(() {});
+      _key.currentState?.show();
+      }
+    );
+    
 
   }
   void _registerEvent() {
@@ -132,26 +138,47 @@ class _HomeState extends State<HomeView> {
     });
   }
   //获取轮播图列表
-  void _getBannerList()async{
+  Future<void> _getBannerList()async{
      _bannerList = await getBannnerListApi();
-     setState(() {});
   }
   //获取分类列表
-  void _getCategoryList()async{
+  Future<void> _getCategoryList()async{
       _categoryList = await getCategoryListApi();
-      setState(() {});
     }
   //获取特惠推荐列表
-  void _getProductList()async{
+  Future<void> _getProductList()async{
     _specialRecommendResult = await getSpecialRecommendListApi();
+  }
+  Future<void> _onRefresh() async {
+    _page = 1;
+    _isLoading = false;
+    _hasMore = true;  
+    await _getBannerList();
+    await _getCategoryList();
+    await _getProductList();
+    await _getInVogueList();
+    await _getOneStopList();
+    await _getRecommendList();
+    Toastutils.showToast(context, "刷新成功");
+    _paddingTop = 0;
     setState(() {});
   }
   final ScrollController _scrollController = ScrollController();
+  final GlobalKey<RefreshIndicatorState> _key = GlobalKey<RefreshIndicatorState>();
+  double _paddingTop = 0;
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
+    return RefreshIndicator(
+      key: _key,
+      onRefresh: _onRefresh, 
+    child: AnimatedContainer(
+      padding: EdgeInsets.only(top: _paddingTop),
+      duration:  Duration(milliseconds: 300),
+     child:
+     CustomScrollView(
       controller: _scrollController,//设置滚动控制器
       slivers: _getScrollChildren(),
+    ))
     );
   }
 }
