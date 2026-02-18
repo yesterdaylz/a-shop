@@ -1,4 +1,5 @@
 import 'package:a_shop/api/user.dart';
+import 'package:a_shop/stores/TokenManager.dart';
 import 'package:a_shop/stores/UserController.dart';
 import 'package:a_shop/utils/ToastUtils.dart';
 import 'package:dio/dio.dart';
@@ -80,6 +81,7 @@ class _LoginPageState extends State<LoginPage> {
         "password": _codeController.text
       });
       _userController.updateUserInfo(res);
+      tokenManager.setToken(res.token);//写入持久化数据
       Toastutils.showToast(context, "登录成功");
       Navigator.pop(context);
     } catch (e) {

@@ -1,8 +1,13 @@
+import 'package:a_shop/api/user.dart';
 import 'package:a_shop/pages/Cart/index.dart';
 import 'package:a_shop/pages/Category/index.dart';
 import 'package:a_shop/pages/Home/index.dart';
 import 'package:a_shop/pages/Mine/index.dart';
+import 'package:a_shop/stores/TokenManager.dart';
+import 'package:a_shop/stores/UserController.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/utils.dart';
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -52,6 +57,18 @@ class _MainPageState extends State<MainPage> {
   List<Widget> _getChildren(){
     return [HomeView(),CategorytView(),CartView(),MineView()];
   }
+  @override
+  void initState() {
+    super.initState();
+    _initUser();
+  }
+  final UserController _userController = Get.put(UserController());
+  void _initUser()async{
+    await tokenManager.init();
+    if(tokenManager.getToken().isNotEmpty){
+      _userController.updateUserInfo(await getUserInfoApi());
+    }
+ }
   @override
   Widget build(BuildContext context) {
     return Scaffold(

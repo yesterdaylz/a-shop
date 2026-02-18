@@ -1,4 +1,5 @@
 import 'package:a_shop/constants/index.dart';
+import 'package:a_shop/stores/TokenManager.dart';
 import 'package:dio/dio.dart';
 
 class Diorequest {
@@ -14,6 +15,12 @@ class Diorequest {
   void _addIntercepter(){
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (requst,handle){
+        //注入token
+        if(tokenManager.getToken().isNotEmpty){
+          requst.headers = {
+            "Authorization": "Bearer ${tokenManager.getToken()}",
+          };
+        }
         handle.next(requst);
       },  
       onResponse: (response,handle){
