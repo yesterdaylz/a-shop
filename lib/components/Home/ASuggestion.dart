@@ -30,7 +30,7 @@ class _AsuggestionState extends State<Asuggestion> {
   }
   Widget _buildLeft(){
     return Container(
-      width: 100,
+      width: 85,
       height: 140,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
@@ -42,18 +42,19 @@ class _AsuggestionState extends State<Asuggestion> {
   List<Widget> _getChildrenList(){
     List<GoodsItem> list = _getDisplayItems();
     return List.generate(list.length, (int index){
-      return Column(
+      return Expanded(
+        child:Column(
         children: [
           ClipRRect(
             borderRadius: BorderRadiusGeometry.circular(8),
             child: Image.network(list[index].picture,
-            width: 100,
-            height: 140,
+            
+            height: 100,
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) {
               return Image.asset("lib/assets/home_cmd_inner.png",
               width: 100,
-              height: 140,
+              height: 100,
               fit: BoxFit.cover
               );
 
@@ -67,11 +68,12 @@ class _AsuggestionState extends State<Asuggestion> {
               color: Color.fromARGB(255, 240, 96, 12)
             ),
             child: Text("￥${list[index].price}",style: TextStyle(
-            color: Colors.white,
-          ),),)
+            color: Colors.white,fontSize: 11
+          ),maxLines: 1,),)
           
         ],
-      );
+      ))
+      ;
     });
   }
   @override
@@ -93,7 +95,9 @@ class _AsuggestionState extends State<Asuggestion> {
            Row(
             children: [
               _buildLeft(),
+              SizedBox(width: 10,),
               Expanded(child: Row(
+                spacing: 10,
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: _getChildrenList()
               ))

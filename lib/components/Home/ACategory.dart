@@ -13,7 +13,7 @@ class _AcategoryState extends State<Acategory> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 100,
+      height: 60,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: widget.categoryList.length,
@@ -21,7 +21,7 @@ class _AcategoryState extends State<Acategory> {
         final category = widget.categoryList[index];
         return Container(
           width: 80,
-          height: 100,
+          height: 60,
           alignment: Alignment.center,
           margin: EdgeInsets.symmetric(horizontal: 10),
           decoration: BoxDecoration(
@@ -33,11 +33,11 @@ class _AcategoryState extends State<Acategory> {
             children: [
               Image.network(
                 category.picture,
-                width: 40,
-                height: 40,),
+                width: 30,
+                height: 30,),
               //SizedBox(height: 5),
               Text(category.name,style: 
-                TextStyle(color: Colors.black,
+                TextStyle(color: Colors.black,fontSize: 10
                ),)
             ],
           ),

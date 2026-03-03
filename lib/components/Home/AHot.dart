@@ -25,8 +25,7 @@ class _AhotState extends State<Ahot> {
   // 构建子项
   List<Widget> _getChildrenList() {
     return _items.map((item) {
-      return Container(
-        width: 80,
+      return Expanded(child: Container(
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -34,13 +33,12 @@ class _AhotState extends State<Ahot> {
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: Image.network(
+                fit: BoxFit.cover,
                 item.picture,
-                width: 80,
                 height: 100,
                 errorBuilder: (context, error, stackTrace) {
                   return Image.asset(
                     "lib/assets/home_cmd_inner.png",
-                    width: 80,
                     height: 100,
                   );
                 },
@@ -56,7 +54,9 @@ class _AhotState extends State<Ahot> {
             ),
           ],
         ),
-      );
+      )
+      )
+      ;
     }).toList();
   }
  
@@ -67,7 +67,7 @@ class _AhotState extends State<Ahot> {
           widget.type == "step" ? "一站买全" : "爆款推荐",
           style: TextStyle(
             color: const Color.fromARGB(255, 86, 24, 20),
-            fontSize: 18,
+            fontSize: 15,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -86,7 +86,7 @@ class _AhotState extends State<Ahot> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 10),
+      padding: EdgeInsets.symmetric(horizontal: 2),
       child: Container(
         alignment: Alignment.center,
         padding: EdgeInsets.all(12),

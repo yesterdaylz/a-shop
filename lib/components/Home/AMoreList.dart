@@ -38,10 +38,9 @@ class _AmorelistState extends State<Amorelist> {
               widget.recommendList[index].name,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: Colors.black, fontSize: 20),
+              style: TextStyle(color: Colors.black, fontSize: 12),
             ),
           ),
-          SizedBox(height: 6),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 10),
             child: Row(
@@ -52,30 +51,32 @@ class _AmorelistState extends State<Amorelist> {
                     text: "¥${widget.recommendList[index].price}",
                     style: TextStyle(
                       color: Colors.black,
-                      fontSize: 20,
+                      fontSize: 12,
                       fontWeight: FontWeight.w800,
                     ),
-                    children: [
-                      TextSpan(text: " "),
-                      TextSpan(
-                        text: "${widget.recommendList[index].price}",
-                        style: TextStyle(
-                          decoration: TextDecoration.lineThrough,
-                          color: Colors.grey,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
+                    // children: [
+                    //   TextSpan(text: " "),
+                    //   TextSpan(
+                    //     text: "${widget.recommendList[index].price}",
+                    //     style: TextStyle(
+                    //       decoration: TextDecoration.lineThrough,
+                    //       color: Colors.grey,
+                    //       fontSize: 12,
+                    //     ),
+                    //   ),
+                    // ],
                   ),
                 ),
                 Text(
                   "${widget.recommendList[index].payCount}人付款",
-                  style: TextStyle(color: Colors.grey),
+                  style: TextStyle(color: Colors.grey, fontSize: 10),
                 ),
               ],
             ),
+            
           ),
         ],
+
       ),
     );
   }

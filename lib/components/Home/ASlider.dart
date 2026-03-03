@@ -15,7 +15,7 @@ class _AsliderState extends State<Aslider> {
   int _currentIndex = 0;
   Widget _getRearch(){
     return Positioned(
-      top: 10,
+      top: 5,
       left: 0,
       right: 0,
       child: Padding(
@@ -23,7 +23,7 @@ class _AsliderState extends State<Aslider> {
         child: Container(
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.symmetric(horizontal: 40),
-          height: 50,
+          height: 40,
           decoration: BoxDecoration(
             color: const Color.fromRGBO(0, 0, 0, 0.4),
             borderRadius: BorderRadius.circular(25)
@@ -49,7 +49,7 @@ class _AsliderState extends State<Aslider> {
       );
 
     }), options: CarouselOptions(
-      height:300,
+      height: 230,
       viewportFraction: 1,
       autoPlay: true,
       autoPlayInterval: Duration(seconds: 5),

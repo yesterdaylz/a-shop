@@ -147,12 +147,12 @@ class _LoginPageState extends State<LoginPage> {
               TextSpan(text: "查看并同意"),
               TextSpan(
                 text: "《隐私条款》",
-                style: TextStyle(color: Colors.blue),
+                style: TextStyle(color: Colors.blue,fontSize: 13),
               ),
               TextSpan(text: "和"),
               TextSpan(
                 text: "《用户协议》",
-                style: TextStyle(color: Colors.blue),
+                style: TextStyle(color: Colors.blue,fontSize: 13),
               ),
             ],
           ),
@@ -188,7 +188,9 @@ class _LoginPageState extends State<LoginPage> {
         child: Container(
           padding: EdgeInsets.all(30),
           color: Colors.white,
-          child: Column(
+          child: 
+          SingleChildScrollView(
+             child:Column(
             children: [
               SizedBox(height: 20),
               _buildHeader(),
@@ -201,7 +203,8 @@ class _LoginPageState extends State<LoginPage> {
               SizedBox(height: 20),
               _buildLoginButton(),
             ],
-          ),
+          ))
+          ,
         ),
       ),
     );
